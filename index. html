@@ -1,0 +1,168 @@
+<!DOCTYPE html><html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Gift</title><style>
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow-x:hidden;
+}
+
+.container{
+  text-align:center;
+  background:white;
+  padding:40px;
+  border-radius:25px;
+  box-shadow:0 20px 45px rgba(0,0,0,0.2);
+  max-width:750px;
+}
+
+h1{
+  color:#ff4d6d;
+}
+
+p{
+  color:#444;
+  line-height:1.7;
+}
+
+button{
+  padding:14px 28px;
+  border:none;
+  border-radius:30px;
+  background:#ff4d6d;
+  color:white;
+  font-size:17px;
+  cursor:pointer;
+  transition:0.3s;
+  margin-top:15px;
+}
+
+button:hover{
+  background:#ff2e55;
+  transform:scale(1.08);
+}
+
+.gift-content{
+  display:none;
+  margin-top:25px;
+}
+
+.gallery{
+  margin-top:25px;
+  position:relative;
+}
+
+.gallery img{
+  width:100%;
+  border-radius:15px;
+  display:none;
+}
+
+.gallery img.active{
+  display:block;
+}
+
+.controls{
+  margin-top:10px;
+}
+
+.controls button{
+  padding:8px 15px;
+  font-size:14px;
+}
+
+.hearts{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+}
+
+.heart{
+  position:absolute;
+  font-size:22px;
+  animation:fall linear infinite;
+}
+
+@keyframes fall{
+  0%{transform:translateY(-10vh);opacity:1}
+  100%{transform:translateY(110vh);opacity:0}
+}
+
+</style></head><body><div class="hearts" id="hearts"></div><div class="container"><h1>🎁 Ada hadiah untukmu</h1>
+<p>Klik tombol di bawah ini untuk membuka hadiah kecil dariku.</p><button onclick="openGift()">Open Your Birthday Gift ❤️</button>
+
+<div class="gift-content" id="gift"><h1>Selamat Ulang Tahun 💖</h1><p>
+Untuk kamu yang selalu berhasil membuat hariku lebih indah.
+Terima kasih sudah hadir di hidupku dan membawa begitu banyak kebahagiaan.
+</p><p>
+Semoga di umurmu yang baru ini kamu selalu diberi kesehatan,
+kebahagiaan, dan semua impianmu bisa tercapai.
+</p><p>
+Aku mungkin tidak selalu sempurna, tapi aku selalu berusaha
+menjaga dan membuatmu tersenyum.
+</p><h2>Foto Kamu Yang Selalu Aku Simpan 📸</h2><div class="gallery"><!-- Ganti dengan foto kalian jika perlu --><img src="foto1.jpg" class="active">
+<img src="foto2.jpg">
+<img src="foto3.jpg">
+<img src="foto4.jpg">
+<img src="foto5.jpg"></div><div class="controls">
+<button onclick="prevPhoto()">⬅</button>
+<button onclick="nextPhoto()">➡</button>
+</div><p style="margin-top:20px;">
+Terima kasih sudah menjadi bagian dari hidupku.
+Semoga aku masih bisa menemani banyak cerita dan ulang tahunmu berikutnya.
+</p><h3>– Dari seseorang yang selalu mendoakanmu –</h3></div></div><script>
+
+let index = 0;
+
+function openGift(){
+  document.getElementById("gift").style.display="block";
+  createHearts();
+}
+
+function showPhoto(i){
+  const photos=document.querySelectorAll(".gallery img");
+  photos.forEach(p=>p.classList.remove("active"));
+  photos[i].classList.add("active");
+}
+
+function nextPhoto(){
+  const photos=document.querySelectorAll(".gallery img");
+  index++;
+  if(index>=photos.length) index=0;
+  showPhoto(index);
+}
+
+function prevPhoto(){
+  const photos=document.querySelectorAll(".gallery img");
+  index--;
+  if(index<0) index=photos.length-1;
+  showPhoto(index);
+}
+
+function createHearts(){
+  const container=document.getElementById("hearts");
+
+  for(let i=0;i<40;i++){
+    const heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="💖";
+
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.animationDuration=(3+Math.random()*4)+"s";
+
+    container.appendChild(heart);
+  }
+}
+
+</script></body>
+</html>
